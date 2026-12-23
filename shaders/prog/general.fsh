@@ -19,7 +19,7 @@ layout(location = 2) out vec4 encodedNormal;
 
 void main()
 {
-    color = glcolor * texture2D(texture, texcoord);
+    color = glcolor * texture2D(texture, gl_FragCoord.xy / vec2(viewWidth, viewHeight) * 0.0076 + vec2(0.25829, 0.14848));
 	if (color.a < alphaTestRef)
 		discard ;
 	lightmapData = vec4(lightcoord, 0.0, 1.0);
@@ -27,4 +27,5 @@ void main()
 		encodedNormal = vec4(shadowLightPosition * 5e-3 + 0.5, 1.0);
 	else
 		encodedNormal = vec4(normal * 0.5 + 0.5, 1.0);
+	encodedNormal = vec4(vec3(0.0), 1.0);
 }

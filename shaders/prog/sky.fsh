@@ -5,6 +5,8 @@ uniform int renderStage;
 uniform vec3 upPosition;
 uniform vec3 fogColor;
 uniform vec3 skyColor;
+uniform sampler2D texture;
+uniform float viewWidth; 
 
 in vec3 viewPos;
 in vec4 glcolor;
@@ -20,4 +22,7 @@ void main()
 		sqrt(clamp(dot(normalize(viewPos), upPosition * 0.01), 0.0, 1.0)));
 	if (renderStage == MC_RENDER_STAGE_STARS)
 		color = glcolor;
+	
+	vec3 dir = normalize(viewPos);
+	color = texture2D(texture, gl_FragCoord.xy / vec2(viewWidth));
 }
